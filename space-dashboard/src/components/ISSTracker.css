@@ -1,0 +1,91 @@
+.iss-section { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Stats row (4 columns) ── */
+.iss-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* ── Row 2: Map + Speed Chart (50/50) ── */
+.iss-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.iss-map-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.iss-speed-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Row 3: People in Space + Trajectory (50/50) ── */
+.iss-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Map updated text */
+.map-updated {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+  text-align: right;
+}
+
+/* Astronaut list */
+.astronaut-list { display: flex; flex-direction: column; gap: 8px; }
+
+.astronaut-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.astronaut-item:hover { border-color: var(--border-bright); }
+
+.astronaut-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(139,92,246,0.2);
+  color: var(--accent-purple);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+}
+
+.astronaut-name { font-size: 0.85rem; font-weight: 500; color: var(--text-primary); }
+.astronaut-craft { font-size: 0.72rem; color: var(--text-muted); }
+
+/* Trajectory info */
+.traj-info { display: flex; flex-direction: column; gap: 10px; }
+.traj-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.85rem; color: var(--text-secondary);
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.traj-row:last-child { border-bottom: none; padding-bottom: 0; }
+.traj-row strong { color: var(--accent-cyan); font-weight: 600; }
+
+/* Spin animation */
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .iss-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .iss-main-grid { grid-template-columns: 1fr; }
+  .iss-bottom-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .iss-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}

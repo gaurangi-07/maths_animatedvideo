@@ -1,0 +1,4 @@
+.charts-section { display: flex; flex-direction: column; gap: 20px; }
+.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chart-card { display: flex; flex-direction: column; }
+@media (max-width: 768px) { .charts-grid { grid-template-columns: 1fr; } }
